@@ -1,0 +1,20 @@
+<h1><%= @place.name %></h1>
+
+<%= link_to "Back to all places", places_path %>
+
+<h2>Entries</h2>
+
+<% if @place.entries.empty? %>
+  <p>No entries yet.</p>
+<% else %>
+  <ul>
+    <% @place.entries.each do |entry| %>
+      <li>
+        <strong><%= entry.title %></strong> (<%= entry.occurred_on %>)
+        <p><%= entry.description %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= link_to "Log a new entry", new_entry_path(place_id: @place.id) %>
